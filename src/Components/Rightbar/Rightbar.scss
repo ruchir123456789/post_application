@@ -1,0 +1,104 @@
+ @import "../../style.scss";
+
+ .Rightbar {
+     @include themify($themes) {
+         flex: 3;
+         position: sticky;
+         top: 10vh;
+         overflow: scroll;
+         height: 90vh;
+         background-color: themed("bgSoft");
+
+         &::-webkit-scrollbar {
+             display: none;
+         }
+
+         @include mobile {
+             display: none;
+         }
+
+         @include tablet {
+             display: none;
+         }
+
+         .container {
+             padding: 20px;
+
+             .item {
+                 -webkit-box-shadow: 3px 3px 1px 1px rgba(207, 203, 203, 0.5);
+                 box-shadow: 3px 3px 7px 2px rgba(141, 137, 137, 0.5);
+                 padding: 10px;
+                 margin: 5px;
+                 background-color: themed("bg");
+
+                 span {
+                     color: grey;
+                 }
+
+                 .user {
+                     display: flex;
+                     align-items: center;
+                     justify-content: space-between;
+                     margin: 15px 0px 0px 0px;
+
+                     span {
+                         font-size: 12px;
+                         color: themed("textColor")
+                     }
+
+                     .userInfo {
+
+                         display: flex;
+                         align-items: center;
+                         gap: 10px;
+                         position: relative;
+
+                         p {
+                             font-size: 12px;
+                             color: themed("textColorsoft")
+                         }
+
+                         img {
+                             width: 40px;
+                             height: 40px;
+                             border-radius: 50px;
+                             object-fit: cover;
+                         }
+
+                         .online {
+                             width: 12px;
+                             height: 12px;
+                             border-radius: 50%;
+                             background-color: limegreen;
+                             position: absolute;
+                             top: 0;
+                             left: 30px;
+                         }
+                     }
+
+                     .buttons {
+                         display: flex;
+                         align-items: center;
+                         gap: 10px;
+
+                         button {
+                             border: none;
+                             padding: 5px;
+                             color: white;
+                             cursor: pointer;
+
+                             &:first-child {
+                                 background-color: rgb(86, 86, 236);
+                             }
+
+                             &:last-child {
+                                 background-color: salmon;
+                             }
+                         }
+                     }
+                 }
+             }
+
+         }
+     }
+ }

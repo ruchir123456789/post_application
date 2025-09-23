@@ -1,0 +1,102 @@
+@import "../../style.scss";
+
+.Navbar {
+    @include themify($themes) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        // width: 100vw;
+        height: 10vh;
+        border-bottom: 1px solid rgb(194, 194, 197);
+        padding-left: 20px;
+        padding-right: 20px;
+        // background-color: yellowgreen;
+        background-color: themed("bg");
+        color: themed("textColor");
+        position: sticky;
+        top: 0;
+        z-index: 999;
+
+
+
+        .left {
+            display: flex;
+            align-items: center;
+            max-width: 60vw;
+            gap: 20px;
+
+            @include mobile {
+                min-width: 90vw;
+                justify-content: space-around;
+                // background-color: aqua;
+            }
+
+            a {
+                span {
+                    color: themed("logo");
+                    font-weight: 500;
+                    font-size: 20px;
+                }
+
+
+            }
+
+            .serch {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                border: 1px solid themed("border");
+                // background-color: aquamarine;
+                padding: 5px;
+                border-radius: 20px;
+
+                input {
+                    width: 30vw;
+                    height: 25px;
+                    border: none;
+                    background-color: transparent;
+                    color: themed("textColor");
+
+                    @include mobile {
+                        display: none;
+                    }
+
+                    @include tablet {
+                        width: 200px;
+                    }
+                }
+            }
+        }
+
+        .right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            @include mobile {
+                display: none;
+            }
+
+            .user {
+                display: flex;
+                align-items: center;
+
+                @include mobile {
+                    display: none;
+                }
+
+                img {
+                    width: 40px;
+                    height: 40px;
+                    background-color: aqua;
+                    border-radius: 50%;
+                    overflow: hidden;
+                    object-fit: cover;
+                }
+
+                gap: 10px;
+                font-weight: 500;
+            }
+        }
+    }
+}
